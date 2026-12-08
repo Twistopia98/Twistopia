@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff6f9f">
+<title>Twistopia — Handmade with a little magic</title>
+<style>
+:root{--pink:#ff6f9f;--purple:#8067d8;--yellow:#ffd96a;--mint:#a8ead5;--ink:#342b48;--cream:#fffaf3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--cream)}
+header{background:linear-gradient(120deg,#ffe0eb,#e8ddff 55%,#d9f8ee);padding:16px 5%;position:sticky;top:0;z-index:5;box-shadow:0 3px 16px #5a426018}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:1.7rem;font-weight:900;letter-spacing:-1px;color:#684db5}.brand span{color:#f04e8a}
+nav{display:flex;gap:18px;align-items:center}nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
+button,.button{border:0;border-radius:999px;padding:11px 18px;background:var(--pink);color:white;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 4px 0 #dc4c7d}
+button:hover,.button:hover{filter:brightness(.97);transform:translateY(-1px)}
+.hero{max-width:1120px;margin:28px auto 0;padding:42px 5%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px}
+.eyebrow{display:inline-block;background:#fff;border:2px dashed #f5a4c2;border-radius:99px;padding:7px 13px;color:#bd4778;font-weight:800;font-size:.85rem}
+h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.02;margin:18px 0;color:#493b68;letter-spacing:-2px}h1 em{font-style:normal;color:#f05b91}
+.hero p{font-size:1.1rem;line-height:1.65;max-width:520px;color:#6b617a}.hero-art{min-height:280px;border-radius:38px;background:radial-gradient(circle at 25% 25%,#fff 0 7%,transparent 7.5%),linear-gradient(135deg,#ffd8e7,#e4dcff 55%,#c8f4e5);display:grid;place-items:center;font-size:clamp(4rem,11vw,8rem);box-shadow:inset 0 0 0 8px #ffffff70;position:relative}.hero-art small{position:absolute;bottom:22px;font-size:1rem;font-weight:900;color:#7459a9;background:#ffffffc9;padding:8px 16px;border-radius:99px}
+section{max-width:1120px;margin:0 auto;padding:35px 5%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}h2{font-size:2rem;margin:0 0 8px;color:#493b68}.muted{color:#81778f;margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.filter{background:white;color:#6d5a8f;box-shadow:none;border:2px solid #eee5fa}.filter.active{background:#8067d8;color:white;border-color:#8067d8}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid #f1e8f5;border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #57406c0d}.product-art{height:175px;display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(135deg,#ffe2ed,#f1e8ff)}.card:nth-child(3n+2) .product-art{background:linear-gradient(135deg,#fff0c8,#d9f7ec)}.card:nth-child(3n) .product-art{background:linear-gradient(135deg,#dff4ff,#ffe3ee)}
+.card-body{padding:16px}.card h3{margin:0 0 5px}.card p{color:#81778f;font-size:.9rem;min-height:40px;margin:0 0 12px}.price-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{font-weight:900;color:#6d55bd}.add{padding:9px 14px;font-size:.85rem}
+.about{background:linear-gradient(120deg,#fff0f5,#f0ebff);border-radius:30px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.about-art{font-size:5rem;text-align:center}.about p{line-height:1.7;color:#6b617a}
+.cart-box{background:white;border:1px solid #eee5fa;border-radius:24px;padding:20px}.cart-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f1edf5}.cart-total{font-size:1.2rem;font-weight:900;text-align:right;padding:16px 0}.empty{color:#92899e;padding:12px 0}
+footer{text-align:center;background:#493b68;color:#fff;padding:28px 5%;margin-top:30px}footer p{margin:6px}
+#notice{font-size:.9rem;color:#8067d8;margin-top:10px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}.hero-art{min-height:210px}.products{grid-template-columns:repeat(2,1fr)}nav{gap:10px}nav a{font-size:.82rem}.about{grid-template-columns:1fr}}
+@media(max-width:480px){.products{grid-template-columns:1fr}.product-art{height:150px}.brand{font-size:1.35rem}nav a:first-child{display:none}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">✿ <span>Twisto</span>pia</div><nav><a href="#shop">Shop</a><a href="#about">Our story</a><a href="#cart">Cart 🛍️</a></nav></div></header>
+<main>
+<div class="hero">
+ <div><span class="eyebrow">♡ LITTLE THINGS, MADE WITH LOVE ♡</span><h1>Handmade joy.<br><em>One of a kind.</em></h1><p>Welcome to Twistopia — a colourful little world of handmade treasures, thoughtful gifts and happy finds.</p><a class="button" href="#shop">Explore the shop ✨</a></div>
+ <div class="hero-art" aria-label="Handmade crafts illustration">🧶 🌼 🎀 🕯️<small>Made by hand, picked with heart</small></div>
+</div>
+<section id="shop"><div class="section-head"><div><h2>Find your happy ✨</h2><p class="muted">A few lovely things to brighten your day.</p></div></div>
+<div class="filters" id="filters">
+ <button class="filter active" data-filter="All">All items</button><button class="filter" data-filter="Accessories">Accessories</button><button class="filter" data-filter="Decor">Decor</button><button class="filter" data-filter="Gifts">Gifts</button>
+</div>
+<div class="products" id="products"></div>
+<p id="notice">Demo products and prices are examples. Edit them to match your real handmade items.</p>
+</section>
+<section id="about"><div class="about"><div><h2>A little about Twistopia 💗</h2><p>Twistopia is a cheerful handmade shop for creations with personality. Every piece is made or chosen with care. Thank you for supporting small creative businesses!</p><p><strong>Have a custom idea?</strong> Message us and let's make something special.</p></div><div class="about-art">🎨 🧵 🌈</div></div></section>
+<section id="cart"><h2>Your basket 🛒</h2><div class="cart-box"><div id="cart-items"><div class="empty">Your basket is waiting for something lovely.</div></div><div class="cart-total" id="total">Total: ₹0</div><button onclick="checkout()">Order on WhatsApp</button><p class="muted" style="font-size:.85rem;margin-top:12px">Checkout opens WhatsApp with your order message. Add your shop number in the setup note below first.</p></div></section>
+</main>
+<footer><div class="brand" style="color:white">✿ Twistopia</div><p>Handmade with love, wrapped in happiness.</p><p>Instagram: @yourhandle · Email: hello@example.com</p><small>© <span id="year"></span> Twistopia</small></footer>
+<script>
+const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Replace with your shop WhatsApp number, including country code.
+const items = [
+ {id:1,name:"Rainbow crochet charm",category:"Accessories",price:149,emoji:"🌈",desc:"A cheerful little handmade bag charm."},
+ {id:2,name:"Flower hair clips",category:"Accessories",price:99,emoji:"🌼",desc:"Cute floral clips for everyday outfits."},
+ {id:3,name:"Mini desk décor",category:"Decor",price:249,emoji:"🪴",desc:"A tiny pop of colour for your space."},
+ {id:4,name:"Scented mini candle",category:"Decor",price:199,emoji:"🕯️",desc:"A cosy handmade gift for slow days."},
+ {id:5,name:"Personalised gift tag set",category:"Gifts",price:79,emoji:"🎀",desc:"Make your gifts feel extra special."},
+ {id:6,name:"Cute keepsake keychain",category:"Gifts",price:129,emoji:"🧸",desc:"A small keepsake with a big personality."}
+];
+let cart=[];
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function renderProducts(filter="All"){
+ document.getElementById("products").innerHTML=items.filter(x=>filter==="All"||x.category===filter).map(x=>`<article class="card"><div class="product-art">${x.emoji}</div><div class="card-body"><h3>${x.name}</h3><p>${x.desc}</p><div class="price-row"><span class="price">${money(x.price)}</span><button class="add" onclick="addToCart(${x.id})">Add +</button></div></div></article>`).join("");
+}
+function addToCart(id){const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...items.find(x=>x.id===id),qty:1});renderCart();}
+function changeQty(id,delta){const x=cart.find(x=>x.id===id);if(x)x.qty+=delta;cart=cart.filter(x=>x.qty>0);renderCart();}
+function renderCart(){
+ const el=document.getElementById("cart-items");
+ el.innerHTML=cart.length?cart.map(x=>`<div class="cart-line"><div><strong>${x.emoji} ${x.name}</strong><div class="muted">${money(x.price)} each</div></div><div><button aria-label="Decrease quantity" onclick="changeQty(${x.id},-1)">−</button> ${x.qty} <button aria-label="Increase quantity" onclick="changeQty(${x.id},1)">+</button></div></div>`).join(""):'<div class="empty">Your basket is waiting for something lovely.</div>';
+ document.getElementById("total").textContent="Total: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0));
+}
+function checkout(){
+ if(!cart.length){alert("Add an item to your basket first.");return;}
+ if(WHATSAPP_NUMBER.includes("X")){alert("First edit the WHATSAPP_NUMBER in this file and add your shop number.");return;}
+ const lines=cart.map(x=>`${x.name} x ${x.qty} — ${money(x.price*x.qty)}`).join("\n");
+ const msg=`Hello Twistopia! I'd like to place an order:\n${lines}\nTotal: ${money(cart.reduce((s,x)=>s+x.price*x.qty,0))}\n\nMy name:\nDelivery address:`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts(b.dataset.filter)}));
+document.getElementById("year").textContent=new Date().getFullYear();renderProducts();renderCart();
+</script>
+</body></html>
